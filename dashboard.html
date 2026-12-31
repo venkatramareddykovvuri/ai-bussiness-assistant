@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Business Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>✦ AI Workspace</h2>
+
+        <nav>
+            <a class="active" href="/dashboard">◈ Overview</a>
+            <a href="/">⌂ Home</a>
+            <a href="/resume">▤ Resume Builder</a>
+            <a href="/whatsapp">◉ AI Chatbot</a>
+            <a href="/social-media">✧ Social Media AI</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span>AI BUSINESS ASSISTANT</span>
+            <p>Version 2.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR INTELLIGENT WORKSPACE</p>
+                <h1>Dashboard Overview</h1>
+            </div>
+
+            <div class="profile">
+                <span class="status-dot"></span>
+                <span>Workspace</span>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p>WELCOME TO YOUR AI WORKSPACE</p>
+                <h2>Build smarter.<br><span>Work faster.</span></h2>
+                <p class="welcome-text">
+                    Manage your AI tools and explore your business workspace.
+                </p>
+            </div>
+
+            <div class="welcome-orb">
+                <div class="orb-ring"></div>
+                <div class="orb-core">AI</div>
+            </div>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>◈</span>
+                <p>AI TOOLS</p>
+                <h2>03</h2>
+                <small>Available tools</small>
+            </div>
+
+            <div class="stat-card">
+                <span>✧</span>
+                <p>WORKSPACE</p>
+                <h2>01</h2>
+                <small>Your AI workspace</small>
+            </div>
+
+            <div class="stat-card">
+                <span>⚡</span>
+                <p>QUICK ACCESS</p>
+                <h2>03</h2>
+                <small>Connected pages</small>
+            </div>
+
+        </section>
+        <section class="ai-assistant-section">
+
+    <div class="assistant-heading">
+        <div>
+            <p class="eyebrow">POWERED BY GEMINI AI</p>
+            <h2>AI Command Assistant</h2>
+            <p>Ask anything and get intelligent responses.</p>
+        </div>
+
+        <div class="assistant-status">
+            <span></span> AI ASSISTANT
+        </div>
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+
+        <div class="ai-message">
+            <div class="message-icon">✦</div>
+            <div class="message-content">
+                Hello! I'm your AI Business Assistant.
+                How can I help you today?
+            </div>
+        </div>
+
+    </div>
+
+    <div class="chat-input-area">
+        <input
+            type="text"
+            id="dashboardMessage"
+            placeholder="Ask your AI assistant anything..."
+            autocomplete="off"
+        >
+
+        <button id="sendDashboardMessage" onclick="sendDashboardMessage()">
+            SEND ↗
+        </button>
+    </div>
+
+</section>
+        <section class="analytics-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">REAL-TIME DATABASE STATISTICS</p>
+            <h2>AI Analytics Center</h2>
+        </div>
+        <span id="analyticsStatus">LOADING...</span>
+    </div>
+
+    <div class="analytics-cards">
+
+        <div class="analytics-card">
+            <p>TOTAL AI REQUESTS</p>
+            <h2 id="totalRequests">0</h2>
+            <span>All recorded requests</span>
+        </div>
+
+        <div class="analytics-card">
+            <p>SUCCESSFUL REQUESTS</p>
+            <h2 id="successfulRequests">0</h2>
+            <span>Completed successfully</span>
+        </div>
+
+        <div class="analytics-card">
+            <p>FAILED REQUESTS</p>
+            <h2 id="failedRequests">0</h2>
+            <span>Requests with errors</span>
+        </div>
+
+    </div>
+
+    <div class="analytics-panel">
+        <h3>Weekly AI Usage</h3>
+        <canvas id="usageChart"></canvas>
+    </div>
+
+    <div class="analytics-panel activity-panel">
+        <h3>Recent Activity</h3>
+
+        <div class="activity-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>AI SERVICE</th>
+                        <th>STATUS</th>
+                        <th>DATE & TIME</th>
+                    </tr>
+                </thead>
+
+                <tbody id="activityTable">
+                    <tr>
+                        <td colspan="3">Loading activity...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+        <section class="tools-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR APPLICATIONS</p>
+                    <h2>AI Applications</h2>
+                </div>
+                <span>EXPLORE TOOLS ↗</span>
+            </div>
+
+            <div class="tool-grid">
+
+                <a href="/resume" class="tool-card">
+                    <div class="tool-icon">▤</div>
+                    <h3>AI Resume Builder</h3>
+                    <p>Create professional resumes with AI assistance.</p>
+                    <span>OPEN APPLICATION ↗</span>
+                </a>
+
+                <a href="/whatsapp" class="tool-card">
+                    <div class="tool-icon">◉</div>
+                    <h3>AI Customer Chatbot</h3>
+                    <p>Generate intelligent responses for customer questions.</p>
+                    <span>OPEN APPLICATION ↗</span>
+                </a>
+
+                <a href="/social-media" class="tool-card">
+                    <div class="tool-icon">✧</div>
+                    <h3>Social Media AI</h3>
+                    <p>Create engaging social media content using AI.</p>
+                    <span>OPEN APPLICATION ↗</span>
+                </a>
+
+            </div>
+        </section>
+
+        <footer>
+            AI BUSINESS ASSISTANT <span>•</span> YOUR SMART WORKSPACE
+        </footer>
+
+    </main>
+</div>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='analytics.js') }}"></script>
+</body>
+</html>

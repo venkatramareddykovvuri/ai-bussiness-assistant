@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp AI Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .chat-container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: #1e293b;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 20px #0005;
+        }
+
+        .chat-header {
+            background: #075e54;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .chat-header h2 {
+            margin: 0;
+        }
+
+        .chat-header p {
+            margin: 8px 0 0;
+            color: #d1fae5;
+        }
+
+        .chat-box {
+            height: 400px;
+            padding: 20px;
+            overflow-y: auto;
+            background: #111827;
+        }
+
+        .message {
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 12px;
+            max-width: 80%;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .bot {
+            background: #334155;
+            margin-right: auto;
+        }
+
+        .user {
+            background: #166534;
+            margin-left: auto;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 13px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        .chat-input button {
+            padding: 13px 20px;
+            background: #22c55e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .chat-input button:hover {
+            background: #16a34a;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            padding: 15px;
+            color: #86efac;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="chat-header">
+        <h2>💬 WhatsApp AI Assistant</h2>
+        <p>AI-powered customer support chatbot</p>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="message bot">
+            Hello! 👋 Welcome to our business.
+
+            I'm your AI assistant. How can I help you today?
+        </div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="userMessage"
+               placeholder="Type your message..."
+               onkeydown="if(event.key==='Enter') sendMessage()">
+
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+</div>
+
+<a href="/" class="back-btn">← Back to Dashboard</a>
+
+<script>
+async function sendMessage() {
+
+    const input = document.getElementById("userMessage");
+    const chatBox = document.getElementById("chatBox");
+
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    const userDiv = document.createElement("div");
+    userDiv.className = "message user";
+    userDiv.textContent = message;
+
+    chatBox.appendChild(userDiv);
+
+    input.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    const loadingDiv = document.createElement("div");
+    loadingDiv.className = "message bot";
+    loadingDiv.textContent = "AI is thinking...";
+    chatBox.appendChild(loadingDiv);
+
+    try {
+
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        const data = await response.json();
+
+if (!response.ok) {
+    loadingDiv.textContent = data.error || "Server error. Please try again.";
+} else {
+    loadingDiv.textContent = data.reply || "No reply received.";
+}
+
+    }  catch (error) {
+
+    console.error("Chat error:", error);
+
+    loadingDiv.textContent = "Unable to connect to the server. Check the Flask terminal.";
+
+}
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+
+</body>
+</html>

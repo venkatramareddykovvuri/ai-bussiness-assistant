@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Social Media Generator</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>📱 AI Social Media Generator</h1>
+    <p>Create amazing content using Artificial Intelligence</p>
+</header>
+
+<div class="resume-form">
+
+    <h2>Generate Social Media Content</h2>
+
+    <form method="POST">
+
+        <label>Select Platform</label>
+
+        <select name="platform" required>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="YouTube">YouTube</option>
+            <option value="Business Advertisement">Business Advertisement</option>
+        </select>
+
+        <label>Select Language</label>
+
+        <select name="language" required>
+            <option value="English">English</option>
+            <option value="Telugu">Telugu</option>
+        </select>
+
+        <label>Content Type</label>
+
+        <select name="content_type" required>
+            <option value="Caption">Caption</option>
+            <option value="Promotional Post">Promotional Post</option>
+            <option value="Hashtags">Hashtags</option>
+            <option value="Advertisement">Advertisement</option>
+        </select>
+
+        <label>Enter Your Topic</label>
+
+        <textarea
+            name="topic"
+            placeholder="Example: New clothing store opening..."
+            required></textarea>
+
+        <button type="submit">✨ Generate AI Content</button>
+
+    </form>
+
+    {% if content %}
+
+    <div class="result-box">
+
+        <h2>Generated Content</h2>
+
+        <textarea id="result" readonly>{{ content }}</textarea>
+
+        <button onclick="copyContent()">Copy Content</button>
+
+    </div>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/" style="color:#38bdf8;">← Back to Dashboard</a>
+
+</div>
+
+<script>
+function copyContent() {
+    const result = document.getElementById("result");
+
+    navigator.clipboard.writeText(result.value)
+        .then(() => alert("Content copied successfully!"))
+        .catch(() => alert("Unable to copy content."));
+}
+</script>
+
+</body>
+</html>
